@@ -11,7 +11,7 @@ date: 2026-11-30
 
 # $\mathrm{SL}_2$ point counting and the fundamental lemma
 
-At a nonsplit simple zero, count the lattices in the two rational orbits and take their difference. Multiply the local counts along a curve to get a global Frobenius trace. The support theorem extends this trace identity when zeros collide. Prescribe one such zero and divide out the other places to recover the local fundamental lemma.
+For $\mathrm{SL}_2$, a signed lattice count gives $q$ at a simple endoscopic zero. For general $G$, a transverse crossing of the relative discriminant singles out one pair of roots, so the same rank-one calculation applies. Multiply along the curve, extend the global identity by the support theorem, then divide out the transverse places to recover the identity at a prescribed place.
 
 ## 1. Review · Which two orbits?
 
@@ -108,37 +108,39 @@ $$
 
 ## 4. A node in the quotient
 
-Set $m=1$ and allow either the split or the nonsplit quadratic torus. On the split side there is a single rational orbit, so the local character is trivial. Over $\breve F$, write the eigenvalues as $\pm\lambda$ with $\pi$-adic valuation one. Put $n(z)=\left(\begin{smallmatrix}1&z\\0&1\end{smallmatrix}\right)$. Integrality on this chart is exactly
+At $m=1$ allow a split or nonsplit torus. The split case has one rational orbit. Over $\breve F$ the eigenvalues are $\pm\lambda$ with $v_F(\lambda)=1$. For $n(z)=\left(\begin{smallmatrix}1&z\\0&1\end{smallmatrix}\right)$, integrality gives
 $$
 n(z)^{-1}\operatorname{diag}(\lambda,-\lambda)n(z)
 =\begin{pmatrix}\lambda&2\lambda z\\0&-\lambda\end{pmatrix},
 \qquad z\in\pi^{-1}\breve{\mathcal O}/\breve{\mathcal O}\simeq\bar k .
 $$
-Each translate of the orbit $z\ne0$ closes to a projective line with two endpoints. Adjacent lines share a node (Ngô 8.3.6–7). In the quotient by the natural local Picard group $P(J_a)$, defined as in §2 using $J_a$ itself, the open orbit contains the rational Kostant point, with trivial stabilizer. All nodes form one orbit with one-dimensional torus stabilizer $A$. Lang’s theorem gives one descended isomorphism class on that stratum.
+The translates of $z\ne0$ close to projective lines joined at their endpoints. Modulo the local Picard group $P(J_a)$ of §2, the open orbit contains the Kostant point with trivial stabilizer. The nodes form one orbit with torus stabilizer $A$ of dimension one. Lang’s theorem gives one rational class there.
 
 ![[../../attachments/sl2-point-counting-fig3-frobenius-chain.svg]]
 
 *Figure 3. In the nonsplit case Frobenius exchanges the eigenlines. It preserves the orange projective line through the Kostant point and exchanges its endpoints $0,1$.*
 
-On the integer labels of the nodes, $\sigma(i)=1-i$. Their displacement $1-2i$ is odd, so the node has sign $-1$. For the split torus the node sign is $+1$. Let $\eta=1$ for the split torus and $\eta=-1$ for the nonsplit torus. The quotient mass in Ngô 8.3.8 is
+Number the nodes by $i\in\mathbb Z$. In the nonsplit case $\sigma(i)=1-i$, so the odd displacement $1-2i$ gives sign $-1$. The split sign is $+1$. Writing $\eta$ for this sign, Ngô 8.3.8 gives
 $$
 |A(k)|=q-\eta,\qquad
 \underbrace{1}_{\text{open orbit}}+
 \underbrace{\frac{\eta}{q-\eta}}_{\text{node orbit}}
 =\frac q{q-\eta}.
 $$
-To recover the orbital integral, use $J'=J_a^0$, the model obtained by taking the identity component in each fiber (Ngô 8.2.7). A norm-one unit in the order has the form $x+yb\in\mathcal O[b]$, with $x,y\in\mathcal O$ and $x^2-b^2 y^2=1$. Selecting $x\equiv1\bmod\pi$ gives the kernel of reduction from the maximal compact of the unramified torus. Its index is $q-\eta$. With that maximal compact of volume one,
+Take $J'=J_a^0$, the fiberwise identity component. A norm-one unit $x+yb\in\mathcal O[b]$ satisfies $x^2-b^2y^2=1$. The condition $x\equiv1\bmod\pi$ selects the reduction kernel in the maximal compact torus subgroup. Its index is $q-\eta$. Normalizing the compact volume to one gives
 $$
 \operatorname{vol}_{dt}(J_a^0(\mathcal O))=\frac1{q-\eta},\qquad
 C_G^\kappa=\frac q{q-\eta}=q\,C_H^1,\qquad O_a^\kappa=q .
 $$
-The denominator measures the symmetry of the node. It cancels against the volume of the same compact subgroup on both sides.
-
-**Why rank one suffices on the transverse open.** In general, let $d_G,d_H$ be the orders of the two discriminants and $r=(d_G-d_H)/2$ the local transfer exponent. At transverse places Ngô 8.5.7 gives precisely
+**Where general $G$ reduces to rank one.** Let $d_H,d_G,r$ be the contact orders with the $H$-, $G$- and relative discriminants. The pullback of the $G$-discriminant is the $H$-discriminant plus twice the relative divisor. A transverse section meets at most one of the latter two, with order one. Hence
 $$
 (d_H,d_G,r)=(0,0,0),\quad(1,1,0),\quad(0,2,1).
 $$
-In the first two cases the local masses agree. In the third, only one opposite pair of roots has positive valuation, and its quotient is the chain just counted.
+In the first two cases both fibers are zero-dimensional and the masses agree (8.5.8). In the third, $d_H=0$ makes the common centralizer torus unramified. Over $\breve F$ let $\Phi$ be its roots in $G$, $\gamma$ the integral diagonalized element and $n_\beta=v_F(d\beta(\gamma))$ the valuation in root direction $\beta$. Then
+$$
+2=d_G=\sum_{\beta\in\Phi}n_\beta,\qquad n_{-\beta}=n_\beta\in\mathbb Z_{\ge0}.
+$$
+Exactly one pair $\pm\alpha$ has value one. It lies outside the roots of $H$, so $\kappa(\alpha^\vee)\ne1$ on its coroot $\alpha^\vee$. Only its coordinate $z$ survives on each chart (8.3.6). The Picard group translates the resulting chains, and the quotient gives the same factor $q$ (8.5.9).
 
 ## 5. Multiply on the curve
 
@@ -173,11 +175,11 @@ $$
 
 *Figure 4. In the family $b_s(t)=t^2-s$ over $\bar k$, $t$ is the curve coordinate. At a nonzero parameter $s=s_0$ the roots are $\pm\sqrt{s_0}$. At $s=0$ they coincide.*
 
-A summand supported only at collisions would be invisible here. The support theorem 7.6.6 excludes such summands on the good locus, which for this torus is the marked anisotropic base (its Picard has affine part of dimension zero). On the simple-zero open the trace identity holds over every finite extension. Apply the shift and twist $[-2R](-R)$ on the $H$ side: the even shift preserves the sign and the twist supplies $q^R$. Purity separates the degrees, Chebotarev identifies the semisimplified local systems, and their intermediate extensions agree on the good locus (§8.5). Full stabilization comes after the local lemma (§8.7).
+For $\mathrm{GL}_n$ roots are eigenvalue differences. Three eigenvalues coinciding modulo $\pi$ give three vanishing root pairs. A cohomology summand supported only at such collisions would escape every transverse count. The support theorem 7.6.6 excludes extra summands on the good locus (the whole marked anisotropic base for our torus). On the transverse open the trace identity holds over every finite extension. On the $H$ side the even shift in $[-2R](-R)$ preserves the sign and the twist supplies $q^R$. Purity separates degrees, Chebotarev identifies the semisimplified local systems, and intermediate extension gives the identity throughout the good locus (§8.5).
 
 ## 6. Recover the local identity
 
-**Prescribe one disc.** Fix a rational place $v$ with completed ring $\mathcal O_v=k[[\pi]]$, local parameter $b_v\ne0$ of order $m$ in the integral torus Lie algebra, and $a_v=b_v^2$. Globalize the cover with its prescribed fiber at $v$ and a split marking at $\infty$. Trivialize $D$ at $v$. For $N>m$ and $D$ sufficiently positive, evaluation onto the $N$-jet is surjective because $H^1(X,D\otimes\mathcal L(-Nv))=0$. In the prescribed jet slice there is a nonempty open where the other zeros are simple and $b'(\infty)\ne0$. It has a marked section $b'$ over $k_n=\mathbb F_{q^n}$ for every sufficiently large $n$ (8.6.3–6).
+**Prescribe one disc.** For general $G$, a sufficiently long jet fixes the target affine Springer fibers and their Picard actions (8.6.2). In our torus example take a rational place $v$, $\mathcal O_v=k[[\pi]]$, a nonzero torus parameter $b_v$ of order $m$, and $a_v=b_v^2$. Globalize the cover with the prescribed fiber at $v$ and a split marking at $\infty$. Trivialize $D$ at $v$. For $N>m$ and $D$ sufficiently positive, $H^1(X,D\otimes\mathcal L(-Nv))=0$ gives surjectivity onto the $N$-jet. The open slice with this jet, simple zeros away from $v$ and $b'(\infty)\ne0$ has a marked section $b'$ over $k_n=\mathbb F_{q^n}$ for every sufficiently large $n$ (8.6.3–6).
 $$
 b'_v\equiv b_v\bmod\pi^N
 \ \Longrightarrow\ e=b'_v/b_v\equiv1\bmod\pi
@@ -204,7 +206,7 @@ $$
 \ \Longrightarrow\
 \sum_{j=1}^s d_j\alpha_j=0 .
 $$
-The first implication uses the invertible Vandermonde matrix $(\alpha_j^i)_{0\le i<s,\,1\le j\le s}$. At $n=1$ cancel the neutral count and $\operatorname{vol}_{dt}(J'_v(\mathcal O_v))$ from §2. The surviving factor gives the local Lie algebra fundamental lemma
+The first implication uses the invertible Vandermonde matrix $(\alpha_j^i)_{0\le i<s,\,1\le j\le s}$. At $n=1$ cancel the neutral count and the common volume from §2. For general $G$ the remaining factor is $q^{r_v}$, with $r_v$ the relative contact order at the prescribed place. Here $r_v=m$, giving
 $$
 \boxed{O_{a_v}^\kappa=q^m \mathrm{SO}_{b_v}.}
 $$
