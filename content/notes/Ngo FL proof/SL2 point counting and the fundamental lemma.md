@@ -126,3 +126,134 @@ L_G^\kappa(a;J')
 $$
 
 For matching $a_H$, Ngô 1.9.2 and 2.5.1 give the same generic torus and a map $J'\to J_a\to J_{H,a_H}$. Using this **same** $J'$ and $dt$ on the $H$ side gives $L_H^1=\operatorname{vol}(K_T,dt)\,\mathbf{SO}_{a_H}(1_{\mathfrak h},dt)$. This common factor is what will cancel at the very end.
+
+## 4. The node in Ngô’s proof
+
+Return to $m=1$. Over $\bar k$ the two eigenvalues are $\lambda,-\lambda$ with $v(\lambda)=1$. On an upper unipotent chart the affine Springer condition reads
+
+$$
+\begin{pmatrix}1&-z\\0&1\end{pmatrix}
+\begin{pmatrix}\lambda&0\\0&-\lambda\end{pmatrix}
+\begin{pmatrix}1&z\\0&1\end{pmatrix}
+=\begin{pmatrix}\lambda&2\lambda z\\0&-\lambda\end{pmatrix},
+\qquad z\in\pi^{-1}\breve{\mathcal O}/\breve{\mathcal O}\simeq\bar k .
+$$
+
+Here $\breve{\mathcal O}=\bar k[[\pi]]$. For each cocharacter the nonzero chart parameters form a $\mathbb G_m$-orbit. Adding $0$ and $\infty$ gives a projective line meeting its neighbors at the two endpoints (Ngô 8.3.6–8.3.7).
+
+![[../../attachments/affine-springer-fig4-node-chains.svg]]
+
+*Figure 2. The split geometric node from [[Affine Springer fibers and their symmetries]]. For $SL_2$ follow one row of constant determinant.*
+
+After quotienting by the local Picard group $\mathcal P(J_a)$ there are two geometric strata. The open orbit has trivial stabilizer and contains the rational Kostant point. All nodes form the other orbit, whose stabilizer is a one-dimensional residue torus $A$. Thus the open orbit contributes $1$, and a node contributes $1/|A(k)|$ times its descent sign.
+
+In the split case $A=\mathbb G_m$, and the node has trivial descent class. In the nonsplit case Frobenius preserves the component containing the Kostant point and exchanges its endpoints. Label those endpoints $0,1$ and label the remaining nodes consecutively by $\mathbb Z$. Frobenius acts by $i\mapsto1-i$, so the displacement $1-2i$ is always odd. This is the nontrivial class in $H^1(k,\mathbb Z_{-})=\mathbb Z/2$, where Frobenius acts by $-1$ on the translation lattice. It supplies the minus sign. The two counts in Ngô 8.1.15 and 8.3.8 are therefore
+
+$$
+\begin{aligned}
+\text{split:}\quad &1+\frac1{q-1}=\frac q{q-1},\\
+\text{nonsplit:}\quad &1-\frac1{q+1}=\frac q{q+1}.
+\end{aligned} \tag{4.1}
+$$
+
+How does $q/(q+1)$ recover the $q$ of §2? Normalize the maximal compact of the generic torus to volume one. At a simple zero, $J_a$ consists of norm-one units $x+y\lambda$ satisfying $x^2-\lambda^2y^2=1$. Its special fiber has $x=\pm1$. Selecting $x=1$ gives $J_a^0(\mathcal O)$, the kernel of reduction from the integral norm-one torus to its residue torus. Its index is $q-1$ in the split case and $q+1$ in the nonsplit case. For the natural quotient, Ngô 8.2.7 gives the same mass as (3.1) with $J'=J_a^0$. Dividing (4.1) by this subgroup’s volume gives $q$ in both cases.
+
+This is where $SL_2$ enters the general proof. Let $\mathfrak D_H$ be the $H$-discriminant and $\mathfrak R_H^G$ the relative divisor defined by $\nu^*\mathfrak D_G=\mathfrak D_H+2\mathfrak R_H^G$. A section transverse to their union encounters only three possibilities for $(d_H,d_G,r)$:
+
+$$
+(0,0,0),\qquad (1,1,0),\qquad (0,2,1).
+$$
+
+The first two have zero-dimensional local fibers and the same neutral centralizer model, so their two masses agree and are nonzero. In the third, exactly one pair of opposite roots has valuation one. The $H$-fiber is regular, and the $G$-quotient reduces to the chain above, with $\kappa(\alpha^\vee)\ne1$. Thus at every transverse place $w$, for the same model $J'$ on both sides, Ngô 8.5.7 gives
+
+$$
+L_{G,w}^{\kappa}=q_w^{r_w}L_{H,w}^{1},\qquad L_{H,w}^{1}>0,
+\qquad q_w=|k_w|,\quad r_w=\operatorname{ord}_w(a_H^*\mathfrak R_H^G). \tag{4.2}
+$$
+
+## 5. From simple zeros to a global trace identity
+
+Take a smooth projective curve $X/k$ and a geometrically connected étale double cover, split at the marking $\infty$. Write $\mathcal L$ for its sign line, with $\mathcal L^{\otimes2}\simeq\mathcal O_X$. For the associated norm-one torus, an endoscopic parameter is a section $b\in H^0(X,D\otimes\mathcal L)$ and its $SL_2$ parameter is $a=b^2$. At $b\ne0$ the cover is the normalization of the spectral curve, so $a$ has anisotropic monodromy. A zero of $b$ of order $m_w$ gives the local depth $m_w$ of §1. Since $\deg\mathcal L=0$,
+
+$$
+R:=\sum_w[k_w:k]\,m_w=\deg D,\qquad
+\prod_w q_w^{m_w}=q^{R}. \tag{5.1}
+$$
+
+Fix a marked parameter over $k$. Take a common smooth connected-fiber model $J'\to J_a\to J_{H,b}$ as in Ngô 8.4.1, small enough that its global Picard group $\mathcal P'$ is represented by an algebraic group. Write $B=\#(\mathcal P')^0(k)$. Over the regular semisimple open the bundle is determined up to Picard twisting. The product formula of [[The Hitchin fibration]] identifies the quotient groupoid with the product of the local quotient groupoids at the exceptional places (Ngô 8.4.2). A tuple has the product of the automorphism orders, and its global descent class is the sum of its local classes. Its character weight is therefore the product of the local weights. Taking the weighted sums and applying the equivariant trace formula (8.1.6, 8.4.3–8.4.4) gives
+
+$$
+\begin{aligned}
+T_{G,\kappa}(a)&:=\sum_i(-1)^i
+  \operatorname{Tr}(\sigma,H^i(\mathcal M_{\bar a})_\kappa)
+  = B\prod_w L_{G,w}^{\kappa},\\
+T_{H,1}(b)&:=\sum_i(-1)^i
+  \operatorname{Tr}(\sigma,H^i(\mathcal M_{H,\bar b})_1)
+  = B\prod_w L_{H,w}^{1}.
+\end{aligned} \tag{5.2}
+$$
+
+Here $\sigma$ is geometric Frobenius and cohomology has $\overline{\mathbb Q}_\ell$ coefficients, $\ell\nmid q$. The factor $B$ restores the neutral Picard group after taking the quotient. Both lines use the same $B$. Factors outside the chosen finite exceptional set are $1$.
+
+On the dense open where $b$ has simple zeros, substitute (4.2) in the first line of (5.2). Equation (5.1) then gives the global calculation
+
+$$
+T_{G,\kappa}(a)
+= B\prod_w (q_w^{m_w} L_{H,w}^{1})
+= q^{\deg D}\, T_{H,1}(b). \tag{5.3}
+$$
+
+**Why does this tell us anything at a multiple zero?** Equality on a dense open alone loses any cohomology supported on its complement. Ngô’s support theorem 7.6.6 rules out such extra simple constituents on the good part of the marked endoscopic base. On a smaller dense open the perverse constituents are pure local systems up to shift. Equation (5.3) holds over every finite extension. After the shift by $2R$ and Tate twist $(-R)$ on the $H$ side, purity separates the degrees in the traces of all Frobenius powers. Chebotarev identifies the semisimplified local systems. Their intermediate extensions are then determined on the good locus (Ngô §8.5). In particular (5.3) holds there too. The even shift preserves the alternating sign, and $(-R)$ multiplies the trace by $q^R$.
+
+For the torus $H$, $\delta_H=0$ everywhere, so this already covers our marked anisotropic endoscopic base. In higher rank the good locus can be smaller. The argument below needs stabilization only there.
+
+## 6. Leave one place unknown
+
+Fix a local endoscopic parameter $b_v$ at a rational place $v$, with $m=\operatorname{ord}_v(b_v)$. To see what the trace identity proves, set aside the arbitrary-depth calculation in §2. We now use only the transverse calculation (4.2) at the *other* places.
+
+**Prescribe the local fiber.** Globalize the quadratic datum so the cover has the prescribed fiber at $v$ and is split at $\infty$ (Ngô 8.6.3). Choose $N>m$ and $D$ of sufficiently large degree with a square root. After trivializing at $v$, evaluation $H^0(X,D\otimes\mathcal L)\to (D\otimes\mathcal L)|_{Nv}$ is onto by $H^1(X,D\otimes\mathcal L(-Nv))=0$. The sections with the same $N$-jet as $b_v$ form an affine space. Having only simple zeros away from $v$ and being nonzero at $\infty$ cuts out a nonempty open for $D$ large (8.6.4–8.6.6). Thus we get such a marked section $b'$ over $k_n=\mathbb F_{q^n}$ for **every sufficiently large** $n$.
+
+One can check jet approximation by hand here. In a local trivialization $b'_v=u_0 b_v$ with $u_0\equiv1\bmod\pi$. Since $q$ is odd, $u_0=c^2$ for a unit $c$. Put $a_v=b_v^2$. Then
+
+$$
+\epsilon(u_0^2a_v)=
+\operatorname{Ad}\!\begin{pmatrix}c&0\\0&c^{-1}\end{pmatrix}
+\bigl(u_0\,\epsilon(a_v)\bigr).
+$$
+
+Multiplication by a unit preserves lattice stability, and the displayed conjugation is integral with determinant one. It identifies the target fiber, its centralizer action and its Kostant class after base change to $k_n$. The torus side is unchanged by unit scaling as well. For general $G$, Ngô 3.5.1 and 8.6.2 give the corresponding approximation for some $N$. One chooses $\deg D$ so large that the prescribed local $\delta_H$ lies below the bad-locus threshold. Transverse auxiliary places have $\delta_{H,w}=0$, so the resulting parameter is in the good locus (5.4.2, 7.6.4, 8.6.6).
+
+**Divide out the auxiliary places.** Use $J'_v=J_{a_v}^0$ under the above identification. Apply (5.2) and (5.3) to $b'$ over $k_n$ and cancel the common positive Picard factor. In the product below $w$ ranges over places of $X_{k_n}$, $v$ stays rational, and $r_v=m$. Since $(q^n)^R=\prod_w q_w^{r_w}$, we obtain
+
+$$
+L_{G,v}^{\kappa}(k_n)\prod_{w\ne v}L_{G,w}^{\kappa}
+= (q^n)^m L_{H,v}^{1}(k_n)
+   \prod_{w\ne v}q_w^{r_w}L_{H,w}^{1}.
+$$
+
+Every auxiliary factor on the left equals the corresponding factor on the right by (4.2), and each is nonzero. Dividing gives $L_{G,v}^{\kappa}(k_n)=q^{nm}L_{H,v}^{1}(k_n)$ for the **fixed original local data**, in every sufficiently large degree $n$ (8.6.7–8.6.8).
+
+**Recover degree one.** The section $b'$ can vary with $n$. The local fiber in the last equality is fixed, so its Frobenius is fixed too. Multiply both sides by the common $\#\mathcal P_v(J'_v)^0(k_n)$. By 8.1.13, the two sides are alternating traces on finite-dimensional cohomology of local lattice quotients. Absorb $q^{nm}$ by a Tate twist $(-m)$. The difference is a finite sum $\sum_j c_j\alpha_j^n$ with distinct nonzero Frobenius eigenvalues $\alpha_j$. If it vanishes for $n=N_0,\ldots,N_0+s-1$, where $s$ is the number of eigenvalues, the Vandermonde matrix $(\alpha_j^i)_{0\le i<s}$ forces $c_j\alpha_j^{N_0}=0$ for every $j$. Hence it also vanishes at $n=1$ (8.1.14). Cancel the common neutral factor once more:
+
+$$
+L_{G,v}^{\kappa}(k)=q^m L_{H,v}^{1}(k).
+$$
+
+Finally substitute (3.1) on both sides. The same positive volume $\operatorname{vol}(J'_v(\mathcal O_v),dt)$ cancels. At a place with residue field $k_v$, writing $r_v=\operatorname{ord}_v(a_H^*\mathfrak R_H^G)$, this is precisely the Lie algebra fundamental lemma:
+
+$$
+\boxed{\ \mathbf O_{a}^{\kappa}(1_{\mathfrak g},dt)
+= |k_v|^{r_v}\,\mathbf{SO}_{a_H}(1_{\mathfrak h},dt).\ } \tag{6.1}
+$$
+
+The power is on the stable $H$ side. Some intermediate displays in arXiv 8.6.7–8.6.8 interchange the $G$ and $H$ labels; (4.2) and the final display of 8.6.8 fix the direction.
+
+## 7. Outlook
+
+For the nontrivial unramified $SL_2$ datum, the direct lattice proof and the global proof now give the same $q^m$. The global proof still works when the singular target fiber has no explicit lattice classification. In Ngô’s equal-characteristic setting with $\operatorname{char}(k)\nmid |W|$, §8.6 applies the argument to the general endoscopic datum, with the Levi reductions in 8.6.1. Once the local identity is available at **every** place, one can multiply it in (5.2) without imposing transversality anywhere. This is how §8.7 completes [[Geometric stabilization]] on the full anisotropic locus.
+
+## References
+
+- B. C. Ngô, *Le lemme fondamental pour les algèbres de Lie*, Publ. Math. IHÉS 111 (2010), 1–169. For the target and normalizations read [§§1.10–1.11](https://arxiv.org/pdf/0801.0446#page=22). For the signed node and the orbital-integral dictionary read [8.1.15 and §§8.2–8.3](https://arxiv.org/pdf/0801.0446#page=161). For the support theorem and the passage from global to local read [7.6.6](https://arxiv.org/pdf/0801.0446#page=153) and [§§8.4–8.7](https://arxiv.org/pdf/0801.0446#page=175).
+
+Related: [[Endoscopy]] · [[Affine Springer fibers and their symmetries]] · [[The Hitchin fibration]] · previous talk: [[Geometric stabilization]]
