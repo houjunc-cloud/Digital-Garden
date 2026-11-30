@@ -45,7 +45,7 @@ Only determinant parity survives in the rational orbit label. Fixing the Kostant
 
 ## 2. Review · From a disc to the Hitchin fiber
 
-**One disc.** The affine Springer fiber $M_a$ parametrizes lattices on which $\gamma_0$ is integral. Over an algebraic closure $\bar k$ of $k$, put $\breve{\mathcal O}=\bar k[[\pi]]$ and $\breve F=\bar k((\pi))$. Let $J_a$ be the centralizer of $\epsilon(a)$ over $\mathcal O$. A smooth model $J'\to J_a$ with connected fibers and the same generic torus gives the local symmetry group $P=P(J')$ acting by multiplication:
+**One disc.** The affine Springer fiber $M_a$ parametrizes lattices on which $\gamma_0$ is integral. Over an algebraic closure $\bar k$ of $k$, put $\breve{\mathcal O}=\bar k[[\pi]]$ and $\breve F=\bar k((\pi))$. Let $J_a$ be the centralizer of $\epsilon(a)$ over $\mathcal O$. Choose a smooth model $J'\to J_a$ with connected fibers and the same generic torus. Its local Picard group $P=P(J')$ acts by multiplication.
 $$
 M_a(\bar k)=\{gG(\breve{\mathcal O}):g\in G(\breve F),\
 g^{-1}\gamma_0g\in\mathfrak g(\breve{\mathcal O})\},\qquad
@@ -62,7 +62,13 @@ C_G^\kappa:=\sum_{[x]}\frac{\kappa(\operatorname{cl}(x))}{|\operatorname{Aut}(x)
 =\operatorname{vol}_{dt}(U)O_a^\kappa,\qquad C_H^1=\operatorname{vol}_{dt}(U)\mathrm{SO}_b .
 $$
 
-**One curve.** Let $X/k$ be a smooth projective geometrically connected curve, $D$ a high-degree line bundle with a square root. An étale geometrically connected double cover $Y\to X$ defines a norm-one torus on $X$ and its sign line $\mathcal L$ with $\mathcal L^{\otimes2}\simeq\mathcal O_X$. Mark a sheet over a split rational point $\infty$. Globalize $b$ to a section of $D\otimes\mathcal L$. A point of the Hitchin fiber $\mathcal M_{G,a}$ is a determinant-trivialized rank-two bundle $V$ with trace-zero Higgs field $\phi:V\to V\otimes D$ satisfying $-\det\phi=a=b^2$. In the torus fiber $\mathcal M_{H,b}$ a point is an $H$-torsor with fixed Higgs field $b$. In the spectral equation $y^2=a$, $y$ is the fiber coordinate of $D$.
+**One curve.** Let $X/k$ be a smooth projective geometrically connected curve, $D$ a high-degree line bundle with a square root. An étale geometrically connected double cover $Y\to X$ defines a norm-one torus on $X$ and its sign line $\mathcal L$ with $\mathcal L^{\otimes2}\simeq\mathcal O_X$. Mark a sheet over a split rational point $\infty$. The two Hitchin bases and the endoscopic map are
+$$
+\mathcal A_H=H^0(X,D\otimes\mathcal L)
+\xrightarrow{\ \nu:\,b\mapsto b^2=a\ }
+\mathcal A_G=H^0(X,D^{\otimes2}).
+$$
+In the fiber $\mathcal M_{G,a}$ a point is a rank-two bundle $V$ with a determinant trivialization and a trace-zero field $\phi:V\to V\otimes D$ satisfying $-\det\phi=a$. In $\mathcal M_{H,b}$ it is an $H$-torsor with fixed field $b$. The spectral curve has equation $y^2=a$ in the fiber coordinate $y$ of $D$.
 
 ![[../../attachments/sl2-point-counting-fig2-local-spectrum.svg]]
 
@@ -85,7 +91,7 @@ The coset $gK$ in $O_i$ contributes exactly when $\gamma_i g\mathcal O^2\subsete
 
 *Figure 2. The lattice tree for $q=3$. Its vertices are homothety classes. The shell $S_j$ consists of the vertices at edge distance $d(v,v_0)=j$ from $v_0=[\mathcal O_E]$. Its sign at depth $m$ is $(-1)^{j-m}$.*
 
-The center has $q+1$ neighbors, the lines in $k^2$. Every later vertex has one edge back and $q$ forward. At $m=1$ the neighbors have positive sign:
+The center has $q+1$ neighbors, the lines in $k^2$. Every later vertex has one edge back and $q$ forward. At $m=1$ the neighbors contribute positively, giving
 $$
 O_0=q+1,\qquad O_1=1,\qquad O_a^\kappa=(q+1)-1=q .
 $$
@@ -140,7 +146,12 @@ For the global section $b$ of §2, let $w$ run over closed points of $X$, with r
 $$
 R:=\deg D=\sum_w[k_w:k]\,m_w,\qquad q^R=\prod_w q_w^{m_w}.
 $$
-Choose a common global model $J'\to J_a\to J_{H,b}$ with connected fibers, where $J_{H,b}$ is the torus centralizer. Write $\mathcal P'$ for its Picard group of torsors (shrink $J'$ as in Ngô 8.4.1) and $B=\#(\mathcal P')^0(k)$ for the point count of its identity component. Denote the local masses of §2 by $C_{G,w}^\kappa,C_{H,w}^1$. Gluing local lattices multiplies stabilizer orders and character weights. The quotient product formula and the equivariant trace formula (8.4.2–4) give
+Choose a common connected-fiber model $J'\to J_a\to J_{H,b}$, where $J_{H,b}$ is the torus centralizer. Let $\mathcal P'$ be its Picard group of torsors (Ngô 8.4.1), and $B=\#(\mathcal P')^0(k)$ its neutral point count. Write $C_{G,w}^\kappa,C_{H,w}^1$ for the masses of §2 at $w$. Gluing local quotient objects $x_w$ to $x$ gives
+$$
+|\operatorname{Aut}(x)|=\prod_w|\operatorname{Aut}(x_w)|,\qquad
+\kappa(\operatorname{cl}(x))=\prod_w\kappa(\operatorname{cl}(x_w)).
+$$
+Taking masses and restoring the neutral Picard factor gives the trace formula (8.4.2–4):
 $$
 \begin{aligned}
 T_{G,\kappa}&:=\sum_i(-1)^i\operatorname{Tr}\bigl(\sigma\mid H^i(\mathcal M_{G,\bar a})_\kappa\bigr)
@@ -149,7 +160,7 @@ T_{H,1}&:=\sum_i(-1)^i\operatorname{Tr}\bigl(\sigma\mid H^i(\mathcal M_{H,\bar b
 =B\prod_w C_{H,w}^1 .
 \end{aligned}
 $$
-Here $H^i$ is degree-$i$ étale cohomology of the geometric fiber, with coefficients $\overline{\mathbb Q}_\ell$ for a prime $\ell\nmid q$. The subscript selects the eigenspace for the Picard component group. Here $\kappa$ is the sign character and $1$ the trivial character. Bars denote base change to $\bar k$. All but finitely many factors equal one.
+Bars denote base change to $\bar k$. Here $H^i$ is degree-$i$ étale cohomology over $\overline{\mathbb Q}_\ell$, $\ell$ a prime not dividing $q$. Subscripts $\kappa,1$ select the sign and trivial eigenspaces of the Picard component group. Almost all local factors equal one.
 
 **Why start with simple zeros?** Where $m_w=0$, the two factors agree. Where $m_w=1$, §4 computes their ratio. For any common model the volumes cancel. Thus at every transverse place (8.5.7),
 $$
@@ -162,7 +173,7 @@ $$
 
 *Figure 4. In the family $b_s(t)=t^2-s$ over $\bar k$, $t$ is the curve coordinate. At a nonzero parameter $s=s_0$ the roots are $\pm\sqrt{s_0}$. At $s=0$ they coincide.*
 
-A summand supported only where zeros collide would be invisible to this calculation. Ngô’s support theorem 7.6.6 excludes such summands on the good marked endoscopic base. For this torus the affine part of the endoscopic Picard has dimension zero, so the good locus covers the marked anisotropic base. On the simple-zero open the trace identity holds over every finite extension. After the cohomological shift $[-2R]$ and Tate twist $(-R)$ on the $H$ side, purity separates the degrees and Chebotarev identifies the semisimplified local systems. Their intermediate extensions therefore agree on the good locus (§8.5). The shift is even and the twist contributes $q^R$. This is the part of stabilization used in §8.6. The full stabilization in §8.7 follows after the local lemma.
+A summand supported only at collisions would be invisible here. The support theorem 7.6.6 excludes such summands on the good locus, which for this torus is the marked anisotropic base (its Picard has affine part of dimension zero). On the simple-zero open the trace identity holds over every finite extension. Apply the shift and twist $[-2R](-R)$ on the $H$ side: the even shift preserves the sign and the twist supplies $q^R$. Purity separates the degrees, Chebotarev identifies the semisimplified local systems, and their intermediate extensions agree on the good locus (§8.5). Full stabilization comes after the local lemma (§8.7).
 
 ## 6. Recover the local identity
 
