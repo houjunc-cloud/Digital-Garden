@@ -144,10 +144,10 @@ The board leaves the shift brackets unfinished. In the opening display of arXiv 
 
 ## 5. Outlook
 
-The support theorem controls the extension from a dense open of each endoscopic base. The product formula expresses the Frobenius trace on a Hitchin fiber as a product of local weighted counts. Comparing those traces yields the local orbital-integral comparison of [[Endoscopy]], and the local fundamental lemma then gives stabilization on the full anisotropic open (Ngô §§8.4–8.7).
+The support theorem controls the extension from a dense open of each endoscopic base. In [[SL2 point counting and the fundamental lemma]], a simple zero contributes the signed count $(q+1)-1=q$. The product formula and the support theorem let us prescribe one singularity and cancel the contributions at all other places (Ngô §§8.4–8.6). Multiplying the resulting local identities gives stabilization on the full anisotropic open (§8.7).
 
 ## References
 
 - B. C. Ngô, *Le lemme fondamental pour les algèbres de Lie*, Publ. Math. IHÉS 111 (2010), 1–169. [arXiv:0801.0446](https://arxiv.org/abs/0801.0446) · [Published version](https://www.numdam.org/item/10.1007/s10240-010-0026-7.pdf)
 
-Related: [[Endoscopy]] · previous talk: [[Stratifications of the Hitchin base]]
+Related: [[Endoscopy]] · previous talk: [[Stratifications of the Hitchin base]] · next talk: [[SL2 point counting and the fundamental lemma]]
